@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>社区紧急医疗服务</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: '方正黑体';
+            src: local('方正黑体');
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: '方正黑体';
+        }
+        
+        body {
+            display: flex;
+            height: 100vh;
+            background: #f0f9f0;
+            flex-direction: column;
+        }
+        
+        /* 返回首页快捷方式 */
+        .back-to-home {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #2d9e8d;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-to-home:hover {
+            background-color: #268a7b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* 登录页面样式 */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #f0f9f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background-color: #2d9e8d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            font-size: 40px;
+            color: white;
+        }
+        
+        .login-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 32px;
+            font-weight: bold;
+        }
+        
+        .login-form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .login-form-group label {
+            display: block;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .login-form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: '方正黑体';
+            transition: all 0.3s ease;
+        }
+        
+        .login-form-group input:focus {
+            outline: none;
+            border-color: #2d9e8d;
+            box-shadow: 0 4px 12px rgba(45, 158, 141, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #2d9e8d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+        
+        .login-btn:hover {
+            background-color: #268a7b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(45, 158, 141, 0.3);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(45, 158, 141, 0.2);
+        }
+        
+        .login-form-error {
+            color: #e53935;
+            font-size: 14px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .login-form-group.error .login-form-error {
+            display: block;
+        }
+        
+        .login-form-group.error input {
+            border-color: #e53935;
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+        }
+        
+        @media (min-width: 768px) {
+            body {
+                flex-direction: row;
+            }
+        }
+        
+        .sidebar {
+            width: 160px;
+            background: #2d9e8d;
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 0 20px 20px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            transition: width 0.3s ease;
+            position: relative;
+        }
+        
+        .sidebar.collapsed {
+            width: 60px;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #2d9e8d;
+        }
+        
+        .collapse-btn {
+            position: absolute;
+            top: 20px;
+            right: -15px;
+            width: 30px;
+            height: 30px;
+            background-color: #2d9e8d;
+            border: 2px solid white;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .collapse-btn:hover {
+            background-color: #268a7b;
+            transform: scale(1.1);
+        }
+        
+        .nav-item {
+            width: 100%;
+            text-align: center;
+            padding: 16px 0;
+            margin: 8px 0;
+            font-size: clamp(18px, 3vw, 24px);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .nav-item i {
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar.collapsed .nav-item {
+            font-size: 0;
+            padding: 16px 0;
+            gap: 0;
+        }
+        
+        .sidebar.collapsed .nav-item i {
+            font-size: 24px;
+        }
+        
+        @media (max-width: 767px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-radius: 0 0 20px 20px;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 10px 0;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                z-index: 1000;
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            }
+            
+            .sidebar .logo {
+                display: none;
+            }
+            
+            .sidebar .collapse-btn {
+                display: none;
+            }
+            
+            .nav-item {
+                font-size: 16px;
+                padding: 10px 15px;
+                margin: 0;
+                border-radius: 15px;
+            }
+            
+            .nav-item.active {
+                border-radius: 15px;
+            }
+        }
+        
+        .nav-item.active {
+            background-color: white;
+            color: #2d9e8d;
+            border-radius: 20px 0 0 20px;
+        }
+        
+        .nav-item:hover:not(.active) {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 767px) {
+            .main-content {
+                padding: 15px;
+                padding-bottom: 80px;
+            }
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #c8e6c9;
+            padding: 15px 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            gap: 20px;
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: clamp(14px, 2vw, 16px);
+            font-family: '方正黑体';
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #2d9e8d;
+            box-shadow: 0 4px 12px rgba(45, 158, 141, 0.2);
+        }
+        
+        .search-input.error {
+            border-color: #e53935;
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #999;
+        }
+        
+        #search-results-container {
+            background: #c8e6c9;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .search-results h4 {
+            font-size: clamp(16px, 2.5vw, 18px);
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .search-results ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .search-results li {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+        }
+        
+        .search-results li:hover {
+            background-color: #f0f9f0;
+            transform: translateX(5px);
+        }
+        
+        .search-results p {
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @media (max-width: 767px) {
+            .header {
+                padding: 12px 20px;
+                margin-bottom: 15px;
+                flex-wrap: wrap;
+            }
+            
+            .site-name {
+                font-size: 20px !important;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            
+            .search-container {
+                width: 100%;
+                max-width: none;
+                order: 3;
+            }
+            
+            .user-info {
+                font-size: 16px !important;
+                order: 2;
+            }
+        }
+        
+        .site-name {
+            font-size: clamp(20px, 4vw, 24px);
+            color: #2d9e8d;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            font-size: 18px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-info:hover {
+            color: #2d9e8d;
+            text-decoration: underline;
+        }
+        
+        .breadcrumb {
+            background: #c8e6c9;
+            padding: 15px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            font-size: clamp(18px, 3vw, 20px);
+            color: #666;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .breadcrumb-item {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb-item:hover {
+            color: #2d9e8d;
+            text-decoration: underline;
+        }
+        
+        .breadcrumb-separator {
+            margin: 0 10px;
+            color: #999;
+        }
+        
+        @media (max-width: 767px) {
+            .breadcrumb {
+                padding: 12px 20px;
+                margin-bottom: 20px;
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 18px !important;
+            }
+        }
+        
+        .section-title {
+            font-size: clamp(18px, 3vw, 20px);
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .section-title::before {
+            content: '｜';
+            color: #2d9e8d;
+            margin-right: 10px;
+        }
+        
+        .emergency-buttons {
+            display: flex;
+            gap: 30px;
+            background: #2d9e8d;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 767px) {
+            .emergency-buttons {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .emergency-btn {
+                padding: 12px 20px;
+                font-size: 18px;
+            }
+            
+            .resource-grid,
+            .quick-service,
+            .health-reminder,
+            .knowledge-grid,
+            .volunteer-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .map-container {
+                height: 300px !important;
+                padding: 15px !important;
+            }
+        }
+        
+        .emergency-btn {
+            padding: 16px 40px;
+            font-size: clamp(18px, 3vw, 20px);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emergency-btn.primary {
+            background-color: #e53935;
+            color: white;
+        }
+        
+        .emergency-btn.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .emergency-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .emergency-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .emergency-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .map-container {
+            background-color: #f5f5f5;
+            padding: 60px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            border: 2px solid #c8e6c9;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .resource-card {
+            background: #c8e6c9;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .resource-card h4 {
+            font-size: clamp(16px, 2.5vw, 18px);
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+        }
+        
+        .quick-service {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .service-card {
+            background: #c8e6c9;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .service-card h4 {
+            font-size: clamp(16px, 2.5vw, 18px);
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .service-card button {
+            background-color: #2d9e8d;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card button.secondary {
+            background-color: transparent;
+            color: #2d9e8d;
+            border: 2px solid #2d9e8d;
+        }
+        
+        .service-card button:hover {
+            background-color: #268a7b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .service-card button.secondary:hover {
+            background-color: #2d9e8d;
+            color: white;
+        }
+        
+        .service-card button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .service-card button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .health-reminder {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .reminder-card {
+            background-color: #c8e6c9;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .reminder-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .reminder-info {
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .knowledge-card {
+            background-color: #c8e6c9;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .form-section {
+            background: #c8e6c9;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .form-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-item label {
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+        }
+        
+        .form-item input, .form-item textarea {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: clamp(14px, 2vw, 16px);
+            font-family: '方正黑体';
+            transition: all 0.3s ease;
+        }
+        
+        .form-item input:focus, .form-item textarea:focus {
+            outline: none;
+            border-color: #2d9e8d;
+            box-shadow: 0 4px 12px rgba(45, 158, 141, 0.2);
+        }
+        
+        .form-item input.error, .form-item textarea.error {
+            border-color: #e53935;
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+        }
+        
+        .form-item textarea {
+            grid-column: 1 / -1;
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .volunteer-card {
+            background-color: #c8e6c9;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .volunteer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .volunteer-avatar {
+            width: 60px;
+            height: 60px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #2d9e8d;
+        }
+        
+        .volunteer-info {
+            font-size: clamp(12px, 1.8vw, 14px);
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .volunteer-status {
+            font-size: clamp(10px, 1.5vw, 12px);
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .user-profile {
+            background: #c8e6c9;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #2d9e8d;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+        }
+        
+        .settings-section {
+            background: #c8e6c9;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: clamp(14px, 2vw, 16px);
+            color: #666;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 56px;
+            height: 28px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: all 0.3s ease;
+            border-radius: 28px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #2d9e8d;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1), 0 0 0 2px rgba(45, 158, 141, 0.3);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(28px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .back-btn {
+            background-color: #2d9e8d;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .back-btn:hover {
+            background-color: #268a7b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .back-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .back-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .confirm-dialog {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            margin: 50px auto;
+            max-width: 500px;
+        }
+        
+        .confirm-dialog h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .confirm-dialog p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .confirm-btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .confirm-btn.yes {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .confirm-btn.no {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .confirm-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .confirm-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .map-details {
+            background-color: #f5f5f5;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #c8e6c9;
+        }
+        
+        .map-info {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .map-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .map-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .report-details {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .report-item:last-child {
+            border-bottom: none;
+        }
+        
+        .report-label {
+            font-size: 16px;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .report-value {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .vaccine-chart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .chart-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#4caf50 60%, #f5f5f5 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .chart-circle:hover {
+            transform: scale(1.05);
+        }
+        
+        .chart-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chart-text {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .chart-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .knowledge-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .knowledge-section {
+            margin-bottom: 30px;
+        }
+        
+        .knowledge-section h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .knowledge-section p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-section ul {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .knowledge-section li {
+            margin-bottom: 8px;
+        }
+        
+        .volunteer-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .registration-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: '方正黑体';
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2d9e8d;
+            box-shadow: 0 4px 12px rgba(45, 158, 141, 0.2);
+        }
+        
+        .form-group input.error, .form-group select.error {
+            border-color: #e53935;
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+        }
+        
+        .submit-btn {
+            background-color: #2d9e8d;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn.secondary {
+            background-color: transparent;
+            color: #2d9e8d;
+            border: 2px solid #2d9e8d;
+        }
+        
+        .submit-btn:hover {
+            background-color: #268a7b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .submit-btn.secondary:hover {
+            background-color: #2d9e8d;
+            color: white;
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .history-report {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .report-table th, .report-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .report-table th {
+            background-color: #f5f5f5;
+            font-size: 16px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .report-table td {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal {
+            background-color: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        @media (max-width: 767px) {
+            .modal {
+                padding: 25px;
+                width: 95%;
+            }
+            
+            .modal h3 {
+                font-size: 20px !important;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modal-btn {
+                width: 100%;
+            }
+            
+            .report-table {
+                font-size: 14px !important;
+            }
+            
+            .report-table th,
+            .report-table td {
+                padding: 10px !important;
+            }
+        }
+        
+        .modal h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-content {
+            margin-bottom: 30px;
+        }
+        
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .modal-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .modal-form-group label {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .modal-form-group input, .modal-form-group select, .modal-form-group textarea {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: '方正黑体';
+            transition: all 0.3s ease;
+        }
+        
+        .modal-form-group input:focus, .modal-form-group select:focus, .modal-form-group textarea:focus {
+            outline: none;
+            border-color: #2d9e8d;
+            box-shadow: 0 4px 12px rgba(45, 158, 141, 0.2);
+        }
+        
+        .modal-form-group input.error, .modal-form-group select.error, .modal-form-group textarea.error {
+            border-color: #e53935;
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+        }
+        
+        .modal-form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        /* 表单验证反馈 */
+        .form-error {
+            color: #e53935;
+            font-size: 14px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .form-item.error .form-error,
+        .form-group.error .form-error,
+        .modal-form-group.error .form-error {
+            display: block;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .modal-btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modal-btn.primary {
+            background-color: #2d9e8d;
+            color: white;
+        }
+        
+        .modal-btn.secondary {
+            background-color: transparent;
+            color: #2d9e8d;
+            border: 2px solid #2d9e8d;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .modal-btn.secondary:hover {
+            background-color: #2d9e8d;
+            color: white;
+        }
+        
+        .modal-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .modal-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* 地图样式 */
+        .map-container {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            border: 2px solid #c8e6c9;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            height: 400px;
+            cursor: pointer;
+        }
+        
+        .map-canvas {
+            width: 100%;
+            height: 100%;
+            background-color: #e8f5e8;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-marker {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .map-marker:hover {
+            transform: scale(1.2);
+        }
+        
+        .map-marker.aed {
+            background-color: #e53935;
+            color: white;
+        }
+        
+        .map-marker.hospital {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .map-marker.ambulance {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .map-info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            min-width: 250px;
+            display: none;
+        }
+        
+        .map-info-panel.active {
+            display: block;
+        }
+        
+        .map-info-panel h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .map-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+        
+        .map-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .map-info-label {
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .map-info-value {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回首页快捷方式 -->
+    <div class="back-to-home" onclick="showPage('home')" title="返回首页">
+        <i class="fas fa-home"></i>
+    </div>
+    
+    <!-- 登录页面 -->
+    <div class="login-container" id="login-container">
+        <div class="login-box">
+            <div class="login-logo"><i class="fas fa-hospital"></i></div>
+            <h2 class="login-title">登录</h2>
+            <form id="login-form">
+                <div class="login-form-group">
+                    <label for="login-phone">手机号</label>
+                    <input type="tel" id="login-phone" placeholder="请输入手机号" required>
+                    <div class="login-form-error">请输入正确的手机号</div>
+                </div>
+                <div class="login-form-group">
+                    <label for="login-password">密码</label>
+                    <input type="password" id="login-password" placeholder="请输入密码" required>
+                    <div class="login-form-error">密码不能为空</div>
+                </div>
+                <button type="submit" class="login-btn">登录</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="sidebar">
+        <div class="logo"><i class="fas fa-hospital"></i></div>
+        <div class="collapse-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+        <div class="nav-item active" data-target="home"><i class="fas fa-home"></i><span>首页</span></div>
+        <div class="nav-item" data-target="emergency"><i class="fas fa-ambulance"></i><span>急救</span></div>
+        <div class="nav-item" data-target="health"><i class="fas fa-heartbeat"></i><span>健康</span></div>
+        <div class="nav-item" data-target="knowledge"><i class="fas fa-book-medical"></i><span>知识</span></div>
+        <div class="nav-item" data-target="network"><i class="fas fa-users"></i><span>互助</span></div>
+        <div class="nav-item" data-target="user"><i class="fas fa-user"></i><span>我的</span></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="header">
+            <div class="site-name">社区紧急医疗服务</div>
+            <div class="search-container">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <input type="text" class="search-input" placeholder="搜索服务、知识或资源..." onkeyup="handleSearch(event)">
+            </div>
+            <div class="user-info" onclick="showModal('user-info-modal')">用户信息</div>
+        </div>
+        
+        <div id="home" class="content-section active">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item">首页</span>
+            </div>
+            
+            <div class="section-title">急救功能</div>
+            <div class="emergency-buttons">
+                <button class="emergency-btn primary" onclick="showModal('emergency-confirm-modal', '12345678')">直连社区</button>
+                <button class="emergency-btn primary" onclick="showModal('emergency-confirm-modal', '120')">120急救</button>
+            </div>
+            
+            <div class="section-title">附近资源地图</div>
+            <div class="map-container">
+                地图展示区域（AED位置、附近医院/诊所、急救车位置）
+            </div>
+            
+            <div class="section-title">快速服务入口</div>
+            <div class="quick-service">
+                <div class="service-card">
+                    <h4>AED位置</h4>
+                    <div class="resource-item"><span>阳光社区中心广场</span><span>500m</span></div>
+                    <div class="resource-item"><span>阳光社区卫生服务站</span><span>600m</span></div>
+                    <div class="resource-item"><span>阳光社区公园</span><span>700m</span></div>
+                </div>
+                <div class="service-card">
+                    <h4>附近医院/诊所</h4>
+                    <div class="resource-item"><span>阳光社区医院</span><span>1.5km</span></div>
+                </div>
+                <div class="service-card">
+                    <h4>志愿者网络</h4>
+                    <div class="resource-item"><span>张医生</span><span>在线</span></div>
+                </div>
+            </div>
+            
+            <div class="section-title">健康提醒</div>
+            <div class="health-reminder">
+                <div class="reminder-card">
+                    <div class="reminder-info">体检提醒<br>下次体检</div>
+                    <div>2026-04-10</div>
+                </div>
+                <div class="reminder-card">
+                    <div class="reminder-info">接种疫苗提醒<br>下次接种</div>
+                    <div>2026-05-01</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="emergency" class="content-section">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">急救功能</span>
+            </div>
+            
+            <div class="section-title">急救功能</div>
+            <div class="emergency-buttons">
+                <button class="emergency-btn primary" onclick="showModal('emergency-confirm-modal', '12345678')">直连社区</button>
+                <button class="emergency-btn primary" onclick="showModal('emergency-confirm-modal', '120')">120急救</button>
+            </div>
+            
+            <div class="section-title">附近资源地图</div>
+            <div class="map-container">
+                地图展示区域（AED位置、附近医院/诊所、急救车位置）
+            </div>
+            
+            <div class="section-title">AED位置</div>
+            <div class="resource-grid">
+                <div class="resource-card" onclick="showPage('emergency')">
+                    <h4>AED位置</h4>
+                    <div class="resource-item"><span>阳光社区中心广场</span><span>500m</span></div>
+                    <div class="resource-item"><span>阳光社区卫生服务站</span><span>600m</span></div>
+                    <div class="resource-item"><span>阳光社区公园</span><span>700m</span></div>
+                </div>
+                <div class="resource-card" onclick="showPage('emergency')">
+                    <h4>附近医院/诊所</h4>
+                    <div class="resource-item"><span>阳光社区医院</span><span>1.5km</span></div>
+                </div>
+                <div class="resource-card" onclick="showPage('emergency')">
+                    <h4>急救车位置</h4>
+                    <div class="resource-item"><span>京A12345</span><span>1.5km</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="health" class="content-section">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">社区健康管理</span>
+            </div>
+            
+            <div class="section-title">基本信息填写</div>
+            <div class="form-section">
+                <div class="form-grid">
+                    <div class="form-item">
+                        <label>姓名</label>
+                        <input type="text" value="豆豆">
+                    </div>
+                    <div class="form-item">
+                        <label>年龄</label>
+                        <input type="text" value="18">
+                    </div>
+                    <div class="form-item">
+                        <label>性别</label>
+                        <input type="text" value="女">
+                    </div>
+                    <div class="form-item">
+                        <label>血型</label>
+                        <input type="text" value="A">
+                    </div>
+                </div>
+                <div class="form-item">
+                    <label>过敏史</label>
+                    <textarea>青霉素过敏，海鲜过敏</textarea>
+                </div>
+            </div>
+            
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h4>医保信息</h4>
+                    <div class="resource-item"><span>医保卡号</span><span>12345678</span></div>
+                    <div class="resource-item"><span>医保类型</span><span>城镇职工</span></div>
+                </div>
+                <div class="resource-card">
+                    <h4>紧急联系人</h4>
+                    <div class="resource-item"><span>联系人姓名</span><span>可画</span></div>
+                    <div class="resource-item"><span>联系人电话</span><span>13800138000</span></div>
+                </div>
+                <div class="resource-card">
+                    <h4>检查报告</h4>
+                    <button onclick="showPage('check-report')" class="service-card-button">检查报告详情</button>
+                </div>
+            </div>
+            
+            <div class="section-title">体检服务</div>
+            <div class="quick-service">
+                <div class="service-card">
+                    <h4>老年体检</h4>
+                    <button onclick="showModal('appointment-modal')" class="service-card-button">立即预约</button>
+                </div>
+                <div class="service-card">
+                    <h4>青年体检</h4>
+                    <button onclick="showModal('appointment-modal')" class="service-card-button">立即预约</button>
+                </div>
+                <div class="service-card">
+                    <h4>疫苗接种记录</h4>
+                    <button onclick="showPage('vaccine-record')" class="service-card-button">疫苗接种记录</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="knowledge" class="content-section">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">社区急救知识</span>
+            </div>
+            
+            <div class="section-title">急救知识</div>
+            <div class="knowledge-grid">
+                <div class="knowledge-card" onclick="showPage('common-emergency')">常见急症识别</div>
+                <div class="knowledge-card" onclick="showPage('child-emergency')">儿童与婴儿急救专题</div>
+                <div class="knowledge-card" onclick="showPage('pet-emergency')">宠物急救知识</div>
+                <div class="knowledge-card" onclick="showPage('cpr-tutorial')">心肺复苏教程</div>
+                <div class="knowledge-card" onclick="showPage('aed-tutorial')">AED使用教程</div>
+                <div class="knowledge-card" onclick="showPage('bleeding-treatment')">外伤止血包扎</div>
+            </div>
+            
+            <div class="section-title">培训与演练</div>
+            <div class="quick-service">
+                <div class="service-card">
+                    <h4>急救培训</h4>
+                    <button onclick="showModal('registration-modal')" class="service-card-button">立即报名</button>
+                </div>
+                <div class="service-card">
+                    <h4>急救演习</h4>
+                    <button onclick="showModal('registration-modal')" class="service-card-button" disabled>名额已满</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="network" class="content-section">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">社区互助网络</span>
+            </div>
+            
+            <div class="section-title">志愿者网络</div>
+            <div style="position: relative;">
+                <div class="volunteer-grid">
+                    <div class="volunteer-card">
+                        <div class="volunteer-avatar"><i class="fas fa-user-md"></i></div>
+                        <div class="volunteer-info">张医生</div>
+                        <div class="volunteer-info">擅长：内科、急救</div>
+                        <div class="volunteer-status">在线</div>
+                    </div>
+                    <div class="volunteer-card">
+                        <div class="volunteer-avatar"><i class="fas fa-user-nurse"></i></div>
+                        <div class="volunteer-info">张医生</div>
+                        <div class="volunteer-info">擅长：内科、急救</div>
+                        <div class="volunteer-status">在线</div>
+                    </div>
+                    <div class="volunteer-card">
+                        <div class="volunteer-avatar"><i class="fas fa-user-md"></i></div>
+                        <div class="volunteer-info">张医生</div>
+                        <div class="volunteer-info">擅长：内科、急救</div>
+                        <div class="volunteer-status">在线</div>
+                    </div>
+                </div>
+                <button onclick="showPage('volunteer-details')" style="position: absolute; bottom: -10px; right: 0; background-color: #2d9e8d; color: white; border: none; padding: 8px 20px; border-radius: 15px; font-size: 14px; cursor: pointer;">更多</button>
+            </div>
+            
+            <div class="section-title">志愿者响应系统</div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h4>在线</h4>
+                    <div style="text-align: center; font-size: 32px; color: #2d9e8d;">3</div>
+                </div>
+                <div class="resource-card">
+                    <h4>离线</h4>
+                    <div style="text-align: center; font-size: 32px; color: #999;">8</div>
+                </div>
+                <div class="resource-card">
+                    <h4>响应中</h4>
+                    <div style="text-align: center; font-size: 32px; color: #ff9800;">5</div>
+                </div>
+            </div>
+            
+            <div class="section-title">社区健康活动</div>
+            <div class="quick-service">
+                <div class="service-card">
+                    <h4>健康讲座</h4>
+                    <div class="resource-item"><span>时间</span><span>2026-04-15</span></div>
+                    <div class="resource-item"><span>地点</span><span>阳光社区活动中心</span></div>
+                    <button class="service-card-button">立即报名</button>
+                </div>
+                <div class="service-card">
+                    <h4>义诊活动</h4>
+                    <div class="resource-item"><span>时间</span><span>2026-04-20</span></div>
+                    <div class="resource-item"><span>地点</span><span>阳光社区活动中心</span></div>
+                    <button class="service-card-button" disabled>已结束</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="user" class="content-section">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">用户中心</span>
+            </div>
+            
+            <div class="section-title">个人信息</div>
+            <div class="user-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <div class="profile-item"><span>昵称</span><span>阳光居民</span></div>
+                        <div class="profile-item"><span>手机号</span><span>13800138000</span></div>
+                        <div class="profile-item"><span>修改密码</span><span>********</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">联系人设置</div>
+            <div class="form-section">
+                <div class="form-grid">
+                    <div class="form-item">
+                        <label>联系人1</label>
+                        <input type="text" value="陈医生">
+                    </div>
+                    <div class="form-item">
+                        <label>联系电话</label>
+                        <input type="text" value="13900139000">
+                    </div>
+                    <div class="form-item">
+                        <label>联系人2</label>
+                        <input type="text" value="李护士">
+                    </div>
+                    <div class="form-item">
+                        <label>联系电话</label>
+                        <input type="text" value="13700137000">
+                    </div>
+                </div>
+                <button style="margin-top: 20px; background-color: #2d9e8d; color: white; border: none; padding: 10px 30px; border-radius: 20px; font-size: 16px; cursor: pointer; transition: all 0.3s ease;" onclick="showModal('add-contact-modal')">添加联系人</button>
+            </div>
+            
+            <div class="section-title">通知设置</div>
+            <div class="settings-section">
+                <div class="notification-item">
+                    <span>急救通知</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="notification-item">
+                    <span>健康提醒</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="notification-item">
+                    <span>活动通知</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="section-title">个性化设置</div>
+            <div class="settings-section">
+                <div class="notification-item">
+                    <span>主题切换</span>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="changeTheme('light')" style="padding: 8px 16px; border: none; border-radius: 10px; background: #f0f9f0; cursor: pointer; font-size: 14px;">浅色</button>
+                        <button onclick="changeTheme('dark')" style="padding: 8px 16px; border: none; border-radius: 10px; background: #2c3e50; color: white; cursor: pointer; font-size: 14px;">深色</button>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <span>字体大小</span>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="changeFontSize('small')" style="padding: 8px 16px; border: none; border-radius: 10px; background: #2d9e8d; color: white; cursor: pointer; font-size: 12px;">小</button>
+                        <button onclick="changeFontSize('medium')" style="padding: 8px 16px; border: none; border-radius: 10px; background: #2d9e8d; color: white; cursor: pointer; font-size: 14px;">中</button>
+                        <button onclick="changeFontSize('large')" style="padding: 8px 16px; border: none; border-radius: 10px; background: #2d9e8d; color: white; cursor: pointer; font-size: 16px;">大</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">辅助功能</div>
+            <div class="settings-section">
+                <div class="notification-item">
+                    <span>大字体模式</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" onclick="toggleLargeFontMode(this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="notification-item">
+                    <span>语音播报</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="section-title">历史报告</div>
+            <div class="form-section">
+                <button class="history-report-btn" onclick="showPage('history-report')" style="background-color: #2d9e8d; color: white; border: none; padding: 10px 30px; border-radius: 20px; font-size: 16px; cursor: pointer;">查看历史报告</button>
+            </div>
+        </div>
+        
+
+        
+
+        
+        <div id="check-report" class="content-section">
+            <button class="back-btn" onclick="showPage('health')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('health')">社区健康管理</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">检查报告</span>
+            </div>
+            
+            <div class="section-title">检查报告</div>
+            
+            <!-- 健康数据可视化 -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                <!-- 健康指数环形图 -->
+                <div class="vaccine-chart">
+                    <div class="chart-circle">
+                        <div class="chart-inner">
+                            <div class="chart-text">85%</div>
+                            <div class="chart-label">健康指数</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 健康趋势图 -->
+                <div style="background: linear-gradient(135deg, #c8e6c9 0%, #b8e0b9 100%); padding: 20px; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h4 style="font-size: clamp(16px, 2.5vw, 18px); color: #333; margin-bottom: 20px; font-weight: bold;">健康趋势</h4>
+                    <div style="height: 200px; background-color: white; border-radius: 15px; padding: 15px; display: flex; align-items: end; justify-content: space-around;">
+                        <div style="width: 40px; background: linear-gradient(180deg, #4caf50 0%, #45a049 100%); border-radius: 8px 8px 0 0; height: 120px; transition: all 0.3s ease; cursor: pointer;" title="1月: 75%"></div>
+                        <div style="width: 40px; background: linear-gradient(180deg, #4caf50 0%, #45a049 100%); border-radius: 8px 8px 0 0; height: 140px; transition: all 0.3s ease; cursor: pointer;" title="2月: 80%"></div>
+                        <div style="width: 40px; background: linear-gradient(180deg, #4caf50 0%, #45a049 100%); border-radius: 8px 8px 0 0; height: 130px; transition: all 0.3s ease; cursor: pointer;" title="3月: 78%"></div>
+                        <div style="width: 40px; background: linear-gradient(180deg, #4caf50 0%, #45a049 100%); border-radius: 8px 8px 0 0; height: 160px; transition: all 0.3s ease; cursor: pointer;" title="4月: 85%"></div>
+                        <div style="width: 40px; background: linear-gradient(180deg, #4caf50 0%, #45a049 100%); border-radius: 8px 8px 0 0; height: 150px; transition: all 0.3s ease; cursor: pointer;" title="5月: 82%"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-around; margin-top: 10px; font-size: clamp(12px, 1.5vw, 14px); color: #666;">
+                        <span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-details">
+                <div class="report-item">
+                    <span class="report-label">检查号</span>
+                    <span class="report-value">2026-03-15</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">姓名</span>
+                    <span class="report-value">豆豆</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">性别</span>
+                    <span class="report-value">女</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">年龄</span>
+                    <span class="report-value">18</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">检查日期</span>
+                    <span class="report-value">2026-01-15</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">科室</span>
+                    <span class="report-value">内科</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">诊断结果</span>
+                    <span class="report-value">健康状况良好</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="vaccine-record" class="content-section">
+            <button class="back-btn" onclick="showPage('health')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('health')">社区健康管理</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">疫苗接种记录</span>
+            </div>
+            
+            <div class="section-title">疫苗接种记录</div>
+            <div class="vaccine-chart">
+                <div class="chart-circle">
+                    <div class="chart-inner">
+                        <div class="chart-text">60%</div>
+                        <div class="chart-label">已接种</div>
+                    </div>
+                </div>
+            </div>
+            <div class="report-details">
+                <div class="report-item">
+                    <span class="report-label">疫苗名称</span>
+                    <span class="report-value">流感疫苗</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-label">接种日期</span>
+                    <span class="report-value">2026-01-15</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="common-emergency" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">常见急症识别</span>
+            </div>
+            
+            <div class="section-title">常见急症识别</div>
+            <div class="knowledge-content">
+                <div class="knowledge-section">
+                    <h4>一、心肺骤停</h4>
+                    <p><strong>症状：</strong>意识丧失、呼吸停止、脉搏消失、面色苍白、瞳孔散大。</p>
+                    <p><strong>处理：</strong>立即拨打急救电话，进行心肺复苏（胸外按压+人工呼吸），如有AED立即使用。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>二、严重创伤出血</h4>
+                    <p><strong>症状：</strong>大量出血、伤口较深、可能伴有骨折。</p>
+                    <p><strong>处理：</strong>立即用干净布料按压止血，抬高出血部位，如出血无法控制可使用止血带（记录使用时间）。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>三、烧伤及烫伤</h4>
+                    <p><strong>症状：</strong>皮肤红肿、水泡、疼痛、脱皮。</p>
+                    <p><strong>处理：</strong>立即用流动冷水冲洗伤处15-30分钟，不要挑破水泡，记录受伤时间并送医。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>四、其他高危急症</h4>
+                    <ul>
+                        <li><strong>急性腹痛：</strong>可能由多种原因引起，需及时就医。</li>
+                        <li><strong>急性过敏反应：</strong>可能伴有呼吸困难、皮疹、血压下降。</li>
+                        <li><strong>急性中毒：</strong>包括药物、化学品、食物中毒等。</li>
+                    </ul>
+                    <p><strong>处理：</strong>保留毒物样本或包装，切勿催吐（腐蚀性毒物除外），尽快拨打急救电话送医。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>五、高温相关急症</h4>
+                    <p><strong>症状：</strong>体温超过40℃、意识不清、无汗。</p>
+                    <p><strong>处理：</strong>立即转移至阴凉处，用冷水或湿毛巾降温，重点部位（腋下、腹股沟、颈部）同时补充电解质。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="child-emergency" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">儿童与婴儿急救专题</span>
+            </div>
+            
+            <div class="section-title">儿童与婴儿急救专题</div>
+            <div class="knowledge-content">
+                <div class="knowledge-section">
+                    <h4>一、儿童窒息</h4>
+                    <p><strong>症状：</strong>呼吸困难、面色发紫、无法哭闹、双手乱抓。</p>
+                    <p><strong>处理：</strong>立即拨打急救电话，对1岁以下婴儿采用背部拍击和胸部冲击法，对1岁以上儿童采用海姆立克法。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>二、儿童发热</h4>
+                    <p><strong>症状：</strong>体温超过38℃、烦躁不安、食欲不振、精神萎靡。</p>
+                    <p><strong>处理：</strong>适当减少衣物，保持室内通风，多补充水分，体温超过38.5℃时可使用退烧药。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>三、儿童烫伤</h4>
+                    <p><strong>症状：</strong>皮肤红肿、水泡、疼痛、脱皮。</p>
+                    <p><strong>处理：</strong>立即用流动冷水冲洗伤处15-30分钟，不要挑破水泡，记录受伤时间并送医。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>四、儿童惊厥</h4>
+                    <p><strong>症状：</strong>四肢抽搐、牙关紧闭、眼睛上翻、意识丧失。</p>
+                    <p><strong>处理：</strong>立即拨打急救电话，让儿童侧卧，保持呼吸道通畅，不要强行按压肢体，不要往嘴里塞东西。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>五、儿童溺水</h4>
+                    <p><strong>症状：</strong>面色苍白或发紫、呼吸停止、意识丧失。</p>
+                    <p><strong>处理：</strong>立即拨打急救电话，清除口鼻异物，进行心肺复苏，保持温暖。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="pet-emergency" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">宠物急救知识</span>
+            </div>
+            
+            <div class="section-title">宠物急救知识</div>
+            <div class="knowledge-content">
+                <div class="knowledge-section">
+                    <h4>一、宠物窒息</h4>
+                    <p><strong>症状：</strong>呼吸困难、张口呼吸、爪子抓挠口腔、面色发紫。</p>
+                    <p><strong>处理：</strong>立即检查口腔异物，小型宠物采用腹部冲击法，大型宠物采用胸部按压法。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>二、宠物中毒</h4>
+                    <p><strong>症状：</strong>呕吐、腹泻、流口水、抽搐、昏迷。</p>
+                    <p><strong>处理：</strong>立即拨打宠物急救电话，保留毒物样本，不要自行催吐，尽快送医。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>三、宠物外伤出血</h4>
+                    <p><strong>症状：</strong>伤口出血、疼痛、活动受限。</p>
+                    <p><strong>处理：</strong>用干净布料按压止血，抬高出血部位，严重时使用止血带（记录时间）。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>四、宠物中暑</h4>
+                    <p><strong>症状：</strong>体温升高、张口喘气、口水增多、精神萎靡。</p>
+                    <p><strong>处理：</strong>立即转移至阴凉处，用冷水降温，补充水分，尽快送医。</p>
+                </div>
+                
+                <div class="knowledge-section">
+                    <h4>五、宠物骨折</h4>
+                    <p><strong>症状：</strong>肢体变形、无法站立、疼痛、肿胀。</p>
+                    <p><strong>处理：</strong>避免移动受伤部位，用夹板固定，尽快送医。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="aed-tutorial" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">AED使用教程</span>
+            </div>
+            
+            <div class="section-title">AED使用教程</div>
+            
+            <!-- 视频区域 -->
+            <div style="background: linear-gradient(135deg, #c8e6c9 0%, #b8e0b9 100%); padding: 20px; border-radius: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h4 style="font-size: clamp(16px, 2.5vw, 18px); color: #333; margin-bottom: 20px; font-weight: bold;">视频教程</h4>
+                <div style="background-color: #000; border-radius: 15px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; color: white;">
+                        <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-play"></i></div>
+                        <div style="font-size: clamp(16px, 2vw, 18px); text-align: center;">点击播放AED使用教学视频</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="knowledge-content">
+                <div class="knowledge-section">
+                    <h4>AED使用步骤：</h4>
+                    <ol>
+                        <li><strong>打开AED</strong>：打开AED电源，听从语音提示</li>
+                        <li><strong>贴电极片</strong>：将电极片贴在患者胸部（成人：一片在右上胸，一片在左下胸；儿童：一片在胸前，一片在背部）</li>
+                        <li><strong>分析心律</strong>：确保所有人离开患者，AED会自动分析心律</li>
+                        <li><strong>电击除颤</strong>：如果需要电击，AED会提示"电击建议"，按下电击按钮</li>
+                        <li><strong>继续心肺复苏</strong>：电击后立即进行心肺复苏，直到专业人员到达</li>
+                        <li><strong>注意事项</strong>：保持电极片干燥，确保患者胸部没有金属物品，不要在水中使用AED</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <div id="bleeding-treatment" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">外伤止血包扎</span>
+            </div>
+            
+            <div class="section-title">外伤止血包扎</div>
+            
+            <!-- 视频区域 -->
+            <div style="background: linear-gradient(135deg, #c8e6c9 0%, #b8e0b9 100%); padding: 20px; border-radius: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h4 style="font-size: clamp(16px, 2.5vw, 18px); color: #333; margin-bottom: 20px; font-weight: bold;">视频教程</h4>
+                <div style="background-color: #000; border-radius: 15px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; color: white;">
+                        <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-play"></i></div>
+                        <div style="font-size: clamp(16px, 2vw, 18px); text-align: center;">点击播放外伤止血包扎教学视频</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="knowledge-content">
+                <div class="knowledge-section">
+                    <h4>外伤止血包扎步骤：</h4>
+                    <ol>
+                        <li><strong>直接按压止血</strong>：用干净布料直接按压出血部位，持续5-10分钟</li>
+                        <li><strong>抬高出血部位</strong>：将出血部位抬高过心脏水平，减少血流量</li>
+                        <li><strong>使用止血带</strong>：对于严重出血，可使用止血带（记录使用时间，每隔30-60分钟放松一次）</li>
+                        <li><strong>伤口清洁</strong>：止血后用生理盐水清洁伤口，去除污物</li>
+                        <li><strong>伤口包扎</strong>：使用无菌纱布覆盖伤口，用绷带固定，松紧适度</li>
+                        <li><strong>注意事项</strong>：不要频繁打开包扎检查，保持伤口清洁干燥，及时更换敷料</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <div id="cpr-tutorial" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">心肺复苏教程</span>
+            </div>
+            
+            <div class="section-title">心肺复苏教程</div>
+            
+            <!-- 视频区域 -->
+            <div style="background: linear-gradient(135deg, #c8e6c9 0%, #b8e0b9 100%); padding: 20px; border-radius: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h4 style="font-size: clamp(16px, 2.5vw, 18px); color: #333; margin-bottom: 20px; font-weight: bold;">视频教程</h4>
+                <div style="background-color: #000; border-radius: 15px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; color: white;">
+                        <div style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-play"></i></div>
+                        <div style="font-size: clamp(16px, 2vw, 18px); text-align: center;">点击播放心肺复苏教学视频</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="knowledge-content">
+                <div class="knowledge-section">
+                    <h4>心肺复苏步骤：</h4>
+                    <ol>
+                        <li><strong>确认现场安全</strong>：确保自身和患者安全</li>
+                        <li><strong>判断意识与呼吸</strong>：拍打患者双肩并呼喊，观察胸部起伏</li>
+                        <li><strong>准备体位</strong>：将患者放在平坦坚硬的地面上</li>
+                        <li><strong>胸外按压</strong>：双手重叠，用手掌根部按压胸骨下半部，深度5-6厘米，频率100-120次/分钟</li>
+                        <li><strong>开放气道</strong>：仰头抬颏法打开气道</li>
+                        <li><strong>人工呼吸</strong>：捏住患者鼻子，口对口吹气，每次吹气1秒，看到胸部起伏</li>
+                        <li><strong>使用AED除颤</strong>：如有AED立即使用，按照语音提示操作</li>
+                        <li><strong>注意事项</strong>：按压与呼吸比例30:2，持续进行直到专业人员到达</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <div id="registration" class="content-section">
+            <button class="back-btn" onclick="showPage('knowledge')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('knowledge')">社区急救知识</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">立即报名</span>
+            </div>
+            
+            <div class="section-title">立即报名</div>
+            <div class="registration-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>年龄</label>
+                        <input type="number" placeholder="请输入年龄">
+                    </div>
+                    <div class="form-group">
+                        <label>性别</label>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>电话</label>
+                        <input type="tel" placeholder="请输入电话号码">
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="submit-btn">确认</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="volunteer-details" class="content-section">
+            <button class="back-btn" onclick="showPage('network')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('network')">社区互助网络</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">志愿者网络</span>
+            </div>
+            
+            <div class="section-title">志愿者网络</div>
+            <div class="volunteer-grid-2">
+                <div class="volunteer-card">
+                    <div class="volunteer-avatar">👨‍⚕️</div>
+                    <div class="volunteer-info">王医生</div>
+                    <div class="volunteer-info">擅长：外科、急救</div>
+                    <div class="volunteer-status">在线</div>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-avatar">👩‍⚕️</div>
+                    <div class="volunteer-info">王医生</div>
+                    <div class="volunteer-info">擅长：外科、急救</div>
+                    <div class="volunteer-status">在线</div>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-avatar">👨‍⚕️</div>
+                    <div class="volunteer-info">王医生</div>
+                    <div class="volunteer-info">擅长：外科、急救</div>
+                    <div class="volunteer-status">在线</div>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-avatar">👩‍⚕️</div>
+                    <div class="volunteer-info">王医生</div>
+                    <div class="volunteer-info">擅长：外科、急救</div>
+                    <div class="volunteer-status">在线</div>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-avatar">👨‍⚕️</div>
+                    <div class="volunteer-info">王医生</div>
+                    <div class="volunteer-info">擅长：外科、急救</div>
+                    <div class="volunteer-status">在线</div>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-avatar">👩‍⚕️</div>
+                    <div class="volunteer-info">王医生</div>
+                    <div class="volunteer-info">擅长：外科、急救</div>
+                    <div class="volunteer-status">在线</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="history-report" class="content-section">
+            <button class="back-btn" onclick="showPage('user')">返回</button>
+            <div class="breadcrumb">
+                <span class="breadcrumb-item" onclick="showPage('home')">首页</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item" onclick="showPage('user')">用户中心</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-item">历史报告</span>
+            </div>
+            
+            <div class="section-title">历史报告</div>
+            <div class="history-report">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>报告名称</th>
+                            <th>医院</th>
+                            <th>日期</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>血常规检查报告</td>
+                            <td>阳光社区医院</td>
+                            <td>2026-03-10</td>
+                        </tr>
+                        <tr>
+                            <td>血常规检查报告</td>
+                            <td>阳光社区医院</td>
+                            <td>2026-03-10</td>
+                        </tr>
+                        <tr>
+                            <td>血常规检查报告</td>
+                            <td>阳光社区医院</td>
+                            <td>2026-03-10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 弹窗结构 -->
+    <div id="emergency-confirm-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>紧急呼叫</h3>
+            <div class="modal-content">
+                <p style="text-align: center; font-size: 18px; color: #333; margin-bottom: 16px; font-weight: bold;" id="emergency-phone-number">120</p>
+                <p style="text-align: center; font-size: 16px; color: #666; margin-bottom: 30px;">确认要拨打此号码进行急救呼叫吗？</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeModal('emergency-confirm-modal')">取消</button>
+                <button class="modal-btn primary" style="background-color: #e53935;">确认呼叫</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="user-info-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>用户信息</h3>
+            <div class="modal-content">
+                <div class="modal-form">
+                    <div class="modal-form-group">
+                        <label>昵称</label>
+                        <input type="text" value="豆豆" placeholder="请输入昵称">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>手机号</label>
+                        <input type="tel" value="13800138000" placeholder="请输入手机号">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>邮箱</label>
+                        <input type="email" placeholder="请输入邮箱">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>地址</label>
+                        <input type="text" placeholder="请输入地址">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeModal('user-info-modal')">取消</button>
+                <button class="modal-btn primary">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="appointment-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>预约信息</h3>
+            <div class="modal-content">
+                <form class="modal-form">
+                    <div class="modal-form-group">
+                        <label>姓名</label>
+                        <input type="text" placeholder="请输入姓名">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>年龄</label>
+                        <input type="number" placeholder="请输入年龄">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>性别</label>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    <div class="modal-form-group">
+                        <label>联系电话</label>
+                        <input type="tel" placeholder="请输入联系电话">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>预约日期</label>
+                        <input type="date">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>备注信息</label>
+                        <textarea placeholder="请输入备注信息"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeModal('appointment-modal')">取消</button>
+                <button class="modal-btn primary">确认预约</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="registration-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>活动报名</h3>
+            <div class="modal-content">
+                <form class="modal-form">
+                    <div class="modal-form-group">
+                        <label>姓名</label>
+                        <input type="text" placeholder="请输入姓名">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>年龄</label>
+                        <input type="number" placeholder="请输入年龄">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>性别</label>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    <div class="modal-form-group">
+                        <label>联系电话</label>
+                        <input type="tel" placeholder="请输入联系电话">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>报名项目</label>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="health-lecture">健康讲座</option>
+                            <option value="free-clinic">义诊活动</option>
+                            <option value="first-aid-training">急救培训</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeModal('registration-modal')">取消</button>
+                <button class="modal-btn primary">确认报名</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="add-contact-modal" class="modal-overlay">
+        <div class="modal">
+            <h3>添加紧急联系人</h3>
+            <div class="modal-content">
+                <form class="modal-form">
+                    <div class="modal-form-group">
+                        <label>联系人姓名</label>
+                        <input type="text" placeholder="请输入联系人姓名">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>联系人电话</label>
+                        <input type="tel" placeholder="请输入联系人电话">
+                    </div>
+                    <div class="modal-form-group">
+                        <label>关系</label>
+                        <select>
+                            <option value="">请选择关系</option>
+                            <option value="family">家人</option>
+                            <option value="friend">朋友</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="modal-form-group">
+                        <label>备注</label>
+                        <textarea placeholder="请输入备注信息"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeModal('add-contact-modal')">取消</button>
+                <button class="modal-btn primary">添加</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 登录功能
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+            
+            let isValid = true;
+            
+            // 验证手机号
+            const phonePattern = /^1[3-9]\d{9}$/;
+            if (!phonePattern.test(phone)) {
+                document.getElementById('login-phone').parentElement.classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('login-phone').parentElement.classList.remove('error');
+            }
+            
+            // 验证密码
+            if (!password || password.length < 6) {
+                document.getElementById('login-password').parentElement.classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('login-password').parentElement.classList.remove('error');
+            }
+            
+            if (isValid) {
+                // 登录成功，隐藏登录页面
+                document.getElementById('login-container').style.display = 'none';
+            }
+        });
+        
+        // 输入时移除错误状态
+        document.getElementById('login-phone').addEventListener('input', function() {
+            this.parentElement.classList.remove('error');
+        });
+        
+        document.getElementById('login-password').addEventListener('input', function() {
+            this.parentElement.classList.remove('error');
+        });
+        
+        function showPage(pageId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // 更新导航栏状态
+            updateNavigation(pageId);
+        }
+        
+        function updateNavigation(pageId) {
+            // 移除所有导航项的active状态
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // 根据页面ID设置对应的导航项为active
+            if (pageId === 'home') {
+                document.querySelector('[data-target="home"]').classList.add('active');
+            } else if (pageId === 'emergency') {
+                document.querySelector('[data-target="emergency"]').classList.add('active');
+            } else if (pageId === 'health') {
+                document.querySelector('[data-target="health"]').classList.add('active');
+            } else if (pageId === 'knowledge') {
+                document.querySelector('[data-target="knowledge"]').classList.add('active');
+            } else if (pageId === 'network') {
+                document.querySelector('[data-target="network"]').classList.add('active');
+            } else if (pageId === 'user') {
+                document.querySelector('[data-target="user"]').classList.add('active');
+            } else if (['check-report', 'vaccine-record'].includes(pageId)) {
+                document.querySelector('[data-target="health"]').classList.add('active');
+            } else if (['common-emergency', 'child-emergency', 'pet-emergency', 'cpr-tutorial', 'aed-tutorial', 'bleeding-treatment', 'registration'].includes(pageId)) {
+                document.querySelector('[data-target="knowledge"]').classList.add('active');
+            } else if (['volunteer-details'].includes(pageId)) {
+                document.querySelector('[data-target="network"]').classList.add('active');
+            } else if (['history-report'].includes(pageId)) {
+                document.querySelector('[data-target="user"]').classList.add('active');
+            }
+        }
+        
+        function showModal(modalId, phoneNumber) {
+            document.getElementById(modalId).classList.add('active');
+            if (modalId === 'emergency-confirm-modal' && phoneNumber) {
+                document.getElementById('emergency-phone-number').textContent = phoneNumber;
+            }
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const collapseBtn = document.querySelector('.collapse-btn');
+            sidebar.classList.toggle('collapsed');
+            
+            if (sidebar.classList.contains('collapsed')) {
+                collapseBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            } else {
+                collapseBtn.innerHTML = '<i class="fas fa-times"></i>';
+            }
+        }
+        
+        function handleSearch(event) {
+            const searchTerm = event.target.value.toLowerCase().trim();
+            
+            if (searchTerm.length > 0) {
+                const searchResults = performSearch(searchTerm);
+                displaySearchResults(searchResults);
+            } else {
+                hideSearchResults();
+            }
+        }
+        
+        function performSearch(searchTerm) {
+            const searchableItems = [
+                { name: '首页', page: 'home' },
+                { name: '急救功能', page: 'emergency' },
+                { name: '社区健康管理', page: 'health' },
+                { name: '社区急救知识', page: 'knowledge' },
+                { name: '社区互助网络', page: 'network' },
+                { name: '用户中心', page: 'user' },
+                { name: '直连社区', page: 'emergency' },
+                { name: '120急救', page: 'emergency' },
+                { name: 'AED位置', page: 'emergency' },
+                { name: '附近医院', page: 'emergency' },
+                { name: '急救车位置', page: 'emergency' },
+                { name: '检查报告', page: 'check-report' },
+                { name: '疫苗接种记录', page: 'vaccine-record' },
+                { name: '常见急症识别', page: 'common-emergency' },
+                { name: '儿童与婴儿急救专题', page: 'child-emergency' },
+                { name: '宠物急救知识', page: 'pet-emergency' },
+                { name: '心肺复苏教程', page: 'cpr-tutorial' },
+                { name: 'AED使用教程', page: 'aed-tutorial' },
+                { name: '外伤止血包扎', page: 'bleeding-treatment' },
+                { name: '志愿者网络', page: 'volunteer-details' },
+                { name: '历史报告', page: 'history-report' }
+            ];
+            
+            return searchableItems.filter(item => 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+        }
+        
+        function displaySearchResults(results) {
+            let resultsHtml = '<div class="search-results">';
+            
+            if (results.length > 0) {
+                resultsHtml += '<h4>搜索结果：</h4><ul>';
+                results.forEach(result => {
+                    resultsHtml += `<li onclick="showPage('${result.page}'); hideSearchResults();">${result.name}</li>`;
+                });
+                resultsHtml += '</ul>';
+            } else {
+                resultsHtml += '<p>未找到相关内容</p>';
+            }
+            
+            resultsHtml += '</div>';
+            
+            // 检查是否已存在搜索结果容器
+            let resultsContainer = document.getElementById('search-results-container');
+            if (!resultsContainer) {
+                resultsContainer = document.createElement('div');
+                resultsContainer.id = 'search-results-container';
+                document.querySelector('.main-content').insertBefore(resultsContainer, document.querySelector('.content-section'));
+            }
+            
+            resultsContainer.innerHTML = resultsHtml;
+            resultsContainer.style.display = 'block';
+        }
+        
+        function hideSearchResults() {
+            const resultsContainer = document.getElementById('search-results-container');
+            if (resultsContainer) {
+                resultsContainer.style.display = 'none';
+            }
+        }
+        
+        // 个性化设置功能
+        function changeTheme(theme) {
+            const body = document.body;
+            const elements = document.querySelectorAll('.sidebar, .header, .breadcrumb, .emergency-buttons, .resource-card, .service-card, .form-section, .user-profile, .settings-section, #search-results-container');
+            const textElements = document.querySelectorAll('.site-name, .user-info, .breadcrumb, .section-title, .resource-item, .resource-card h4, .service-card h4, .knowledge-card, .form-item label, .volunteer-info, .profile-item, .notification-item, .search-results h4, .search-results li, .search-results p');
+            const buttonElements = document.querySelectorAll('.emergency-btn, .service-card button, .back-btn, .confirm-btn, .submit-btn, .modal-btn');
+            
+            if (theme === 'light') {
+                // 浅色主题 - 主色#2d9e8d，辅助色#c8e6c9，背景#f0f9f0
+                body.style.background = '#f0f9f0';
+                elements.forEach(el => {
+                    if (el.classList.contains('sidebar')) {
+                        el.style.background = '#2d9e8d';
+                    } else {
+                        el.style.background = '#c8e6c9';
+                    }
+                });
+                
+                // 按钮颜色
+                buttonElements.forEach(btn => {
+                    if (btn.classList.contains('emergency-btn')) {
+                        if (btn.classList.contains('primary')) {
+                            btn.style.background = '#e53935';
+                        } else {
+                            btn.style.background = '#2d9e8d';
+                        }
+                    } else {
+                        btn.style.background = '#2d9e8d';
+                    }
+                });
+                
+                // 文本颜色
+                textElements.forEach(el => {
+                    if (el.classList.contains('site-name')) el.style.color = '#2d9e8d';
+                    else if (el.classList.contains('user-info')) el.style.color = '#666';
+                    else if (el.classList.contains('breadcrumb')) el.style.color = '#666';
+                    else if (el.classList.contains('section-title')) el.style.color = '#333';
+                    else if (el.classList.contains('resource-item')) el.style.color = '#666';
+                    else if (el.classList.contains('resource-card')) el.style.color = '#333';
+                    else if (el.classList.contains('service-card')) el.style.color = '#333';
+                    else if (el.classList.contains('knowledge-card')) el.style.color = '#666';
+                    else if (el.classList.contains('form-item')) el.style.color = '#666';
+                    else if (el.classList.contains('volunteer-info')) el.style.color = '#666';
+                    else if (el.classList.contains('profile-item')) el.style.color = '#666';
+                    else if (el.classList.contains('notification-item')) el.style.color = '#666';
+                    else if (el.classList.contains('search-results')) el.style.color = '#333';
+                    else el.style.color = '';
+                });
+            } else if (theme === 'dark') {
+                // 深色主题 - 主色#1a5276，辅助色#34495e，背景#2c3e50
+                body.style.background = '#2c3e50';
+                elements.forEach(el => {
+                    if (el.classList.contains('sidebar')) {
+                        el.style.background = '#1a5276';
+                    } else {
+                        el.style.background = '#34495e';
+                    }
+                });
+                
+                // 按钮颜色
+                buttonElements.forEach(btn => {
+                    if (btn.classList.contains('emergency-btn')) {
+                        if (btn.classList.contains('primary')) {
+                            btn.style.background = '#e74c3c';
+                        } else {
+                            btn.style.background = '#1a5276';
+                        }
+                    } else {
+                        btn.style.background = '#1a5276';
+                    }
+                });
+                
+                // 文本颜色
+                textElements.forEach(el => {
+                    // 志愿者卡片和知识卡片在深色主题下使用黑色文字
+                    if (el.closest('.volunteer-card') || el.classList.contains('knowledge-card')) {
+                        el.style.color = '#333';
+                    } else {
+                        el.style.color = '#ecf0f1';
+                    }
+                });
+            }
+        }
+        
+        function changeFontSize(size) {
+            const root = document.documentElement;
+            
+            switch(size) {
+                case 'small':
+                    root.style.fontSize = '14px';
+                    break;
+                case 'medium':
+                    root.style.fontSize = '16px';
+                    break;
+                case 'large':
+                    root.style.fontSize = '18px';
+                    break;
+            }
+        }
+        
+        function toggleLargeFontMode(isEnabled) {
+            const root = document.documentElement;
+            if (isEnabled) {
+                root.style.fontSize = '18px';
+            } else {
+                root.style.fontSize = '16px';
+            }
+        }
+        
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                const target = this.getAttribute('data-target');
+                showPage(target);
+            });
+        });
+        
+        // 添加急救功能页面的跳转
+        document.addEventListener('DOMContentLoaded', function() {
+
+            
+            // 检查报告按钮跳转
+            const checkReportBtn = document.querySelector('.resource-card button');
+            if (checkReportBtn && checkReportBtn.textContent.includes('检查报告')) {
+                checkReportBtn.addEventListener('click', function() {
+                    showPage('check-report');
+                });
+            }
+            
+            // 疫苗接种记录按钮跳转
+            const vaccineBtn = document.querySelector('.service-card button');
+            if (vaccineBtn && vaccineBtn.textContent.includes('疫苗接种记录')) {
+                vaccineBtn.addEventListener('click', function() {
+                    showPage('vaccine-record');
+                });
+            }
+            
+            // 知识卡片跳转
+            const knowledgeCards = document.querySelectorAll('.knowledge-card');
+            knowledgeCards.forEach(card => {
+                card.style.cursor = 'pointer';
+                const cardText = card.textContent.trim();
+                
+                if (cardText.includes('常见急症识别')) {
+                    card.addEventListener('click', function() {
+                        showPage('common-emergency');
+                    });
+                } else if (cardText.includes('儿童与婴儿急救专题')) {
+                    card.addEventListener('click', function() {
+                        showPage('child-emergency');
+                    });
+                } else if (cardText.includes('宠物急救知识')) {
+                    card.addEventListener('click', function() {
+                        showPage('pet-emergency');
+                    });
+                } else if (cardText.includes('心肺复苏教程')) {
+                    card.addEventListener('click', function() {
+                        showPage('cpr-tutorial');
+                    });
+                } else if (cardText.includes('AED使用教程')) {
+                    card.addEventListener('click', function() {
+                        showPage('aed-tutorial');
+                    });
+                } else if (cardText.includes('外伤止血包扎')) {
+                    card.addEventListener('click', function() {
+                        showPage('bleeding-treatment');
+                    });
+                }
+            });
+            
+            // 志愿者网络卡片跳转
+            const volunteerCard = document.querySelector('.service-card h4');
+            if (volunteerCard && volunteerCard.textContent.includes('志愿者网络')) {
+                volunteerCard.parentElement.style.cursor = 'pointer';
+                volunteerCard.parentElement.addEventListener('click', function() {
+                    showPage('volunteer-details');
+                });
+            }
+            
+            // 立即预约和立即报名按钮弹窗
+            const allButtons = document.querySelectorAll('.service-card button');
+            allButtons.forEach(btn => {
+                if (btn.textContent.includes('立即预约')) {
+                    btn.addEventListener('click', function() {
+                        showModal('appointment-modal');
+                    });
+                } else if (btn.textContent.includes('立即报名')) {
+                    btn.addEventListener('click', function() {
+                        showModal('registration-modal');
+                    });
+                }
+            });
+            
+            // 创建地图
+            function createMap() {
+                const mapContainers = document.querySelectorAll('.map-container');
+                mapContainers.forEach(container => {
+                    // 清空容器
+                    container.innerHTML = '';
+                    
+                    // 创建地图画布
+                    const mapCanvas = document.createElement('div');
+                    mapCanvas.className = 'map-canvas';
+                    container.appendChild(mapCanvas);
+                    
+                    // 创建信息面板
+                    const infoPanel = document.createElement('div');
+                    infoPanel.className = 'map-info-panel';
+                    infoPanel.innerHTML = `
+                        <h4>地点详情</h4>
+                        <div class="map-info-item">
+                            <span class="map-info-label">名称:</span>
+                            <span class="map-info-value" id="place-name">--</span>
+                        </div>
+                        <div class="map-info-item">
+                            <span class="map-info-label">类型:</span>
+                            <span class="map-info-value" id="place-type">--</span>
+                        </div>
+                        <div class="map-info-item">
+                            <span class="map-info-label">距离:</span>
+                            <span class="map-info-value" id="place-distance">--</span>
+                        </div>
+                        <div class="map-info-item">
+                            <span class="map-info-label">电话:</span>
+                            <span class="map-info-value" id="place-phone">--</span>
+                        </div>
+                    `;
+                    container.appendChild(infoPanel);
+                    
+                    // 添加地图标记
+                    const markers = [
+                        { type: 'aed', icon: '<i class="fas fa-bolt"></i>', name: '社区中心AED', distance: '500m', phone: '1234567890', x: '20%', y: '30%' },
+                        { type: 'aed', icon: '<i class="fas fa-bolt"></i>', name: '商场AED', distance: '800m', phone: '0987654321', x: '40%', y: '60%' },
+                        { type: 'hospital', icon: '<i class="fas fa-hospital"></i>', name: '社区医院', distance: '1.2km', phone: '1122334455', x: '60%', y: '20%' },
+                        { type: 'hospital', icon: '<i class="fas fa-hospital"></i>', name: '中心医院', distance: '2.5km', phone: '5566778899', x: '80%', y: '40%' },
+                        { type: 'ambulance', icon: '<i class="fas fa-ambulance"></i>', name: '急救车', distance: '1.5km', phone: '120', x: '30%', y: '70%' }
+                    ];
+                    
+                    markers.forEach(marker => {
+                        const markerElement = document.createElement('div');
+                        markerElement.className = `map-marker ${marker.type}`;
+                        markerElement.style.left = marker.x;
+                        markerElement.style.top = marker.y;
+                        markerElement.innerHTML = marker.icon;
+                        markerElement.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            document.getElementById('place-name').textContent = marker.name;
+                            document.getElementById('place-type').textContent = marker.type === 'aed' ? 'AED设备' : marker.type === 'hospital' ? '医院/诊所' : '急救车';
+                            document.getElementById('place-distance').textContent = marker.distance;
+                            document.getElementById('place-phone').textContent = marker.phone;
+                            infoPanel.classList.add('active');
+                        });
+                        mapCanvas.appendChild(markerElement);
+                    });
+                    
+                    // 点击地图其他区域关闭信息面板
+                    mapCanvas.addEventListener('click', function() {
+                        infoPanel.classList.remove('active');
+                    });
+                });
+            }
+            
+            // 初始化地图
+            createMap();
+            
+            // 地图区域不再跳转，只显示标记点信息
+        });
+    </script>
+</body>
+</html>
